@@ -56,7 +56,8 @@ One run each cannot show run-to-run variation. The raw runs are in `results/jev-
 | no-match line shown, right product in the top 10 | 9 | 12 |
 
 The page shows the no-match line only when there is no "Did you mean". Jev 1.16 rejected every top
-result on more queries (690 against 332), but on most of them the page offers a spelling instead.
+result, with none of them carrying the typed words, on more queries (690 against 332), but on most
+of them the page offers a spelling instead.
 In the 1.13 run 7 Jev calls failed, across 6 queries; in the 1.16 run none did. On the
 Wikipedia misspellings 1.16 put the right product first slightly less often (333 against 339 with
 both questions, which is within chance).
