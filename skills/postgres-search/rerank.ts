@@ -49,7 +49,7 @@ export async function askJev(request: JevRequest, options: JevOptions = {}): Pro
   const res = await send(ENDPOINT, {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model: options.model ?? process.env.JEV_MODEL ?? 'jev-latest', ...request }),
+    body: JSON.stringify({ model: options.model ?? process.env.JEV_MODEL ?? 'jev-1.16.0', ...request }),
     signal: AbortSignal.timeout(options.timeoutMs ?? 1500),
   })
   if (!res.ok) throw new Error(`Jev returned ${res.status}: ${(await res.text()).slice(0, 200)}`)
