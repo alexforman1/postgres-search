@@ -52,11 +52,12 @@ One run each cannot show run-to-run variation. The raw runs are in `results/jev-
 |------------------|-----:|-----:|
 | right product first, keep or sink | 3,672 | 3,728 |
 | right product first, both questions, one click | 4,205 | 4,242 |
-| no-match line shown, right product not in the top 10 | 197 | 413 |
-| no-match line shown, right product in the top 10 | 135 | 277 |
+| no-match line shown, right product not in the top 10 | 30 | 65 |
+| no-match line shown, right product in the top 10 | 9 | 12 |
 
-1.16 shows the no-match line about twice as often, rightly and wrongly. Of the 277 wrong ones, 239
-came with a "Did you mean" that finds the right product, and 12 came with no suggestion. On the
+The page shows the no-match line only when there is no "Did you mean". Jev 1.16 rejected every top
+result on more queries (690 against 332), but on most of them the page offers a spelling instead.
+In the 1.13 run 7 Jev calls failed, across 6 queries; in the 1.16 run none did. On the
 Wikipedia misspellings 1.16 put the right product first slightly less often (333 against 339 with
 both questions, which is within chance).
 
