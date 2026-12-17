@@ -15,7 +15,7 @@ none of the results matches.
 Get a key from https://console.typesafe.ai and set `TYPESAFE_API_KEY` where the server runs.
 Without a key, the demo and the eval skip the step and use the Postgres order. The code is in
 `src/rerank.ts` (question 1), `src/spelling.ts` (question 2) and `src/jev.ts` (the HTTP call).
-`JEV_MODEL` sets the model (default `jev-latest`) and `JEV_THRESHOLD` the keep or sink threshold
+`JEV_MODEL` sets the model (default `jev-1.16.0`) and `JEV_THRESHOLD` the keep or sink threshold
 (default 0.3).
 
 ## What it changes
@@ -42,6 +42,24 @@ misspellings that are themselves words some product uses. The near words test ho
 one edit from a far more common word: Jev respells 8 of the 200, the corrector, which keeps any
 word a name uses, none.
 
+### Jev 1.16
+
+The default moved to `jev-1.16.0` on 2026-12-16, after one run of each version over the same 5,067
+queries with the same code and thresholds. The table above and the README are still the 1.13 runs.
+One run each cannot show run-to-run variation. The raw runs are in `results/jev-1.16/`.
+
+| of 5,067 queries | 1.13 | 1.16 |
+|------------------|-----:|-----:|
+| right product first, keep or sink | 3,672 | 3,728 |
+| right product first, both questions, one click | 4,205 | 4,242 |
+| no-match line shown, right product not in the top 10 | 197 | 413 |
+| no-match line shown, right product in the top 10 | 135 | 277 |
+
+1.16 shows the no-match line about twice as often, rightly and wrongly. Of the 277 wrong ones, 239
+came with a "Did you mean" that finds the right product, and 12 came with no suggestion. On the
+Wikipedia misspellings 1.16 put the right product first slightly less often (333 against 339 with
+both questions, which is within chance).
+
 ## Cost and time
 
 TypeSafe charges \$0.042 per million input tokens for `jev-1.13.0`; output tokens are free
@@ -66,7 +84,7 @@ question per candidate. For `crackers` with two candidates, the body is:
 
 ```json
 {
-  "model": "jev-latest",
+  "model": "jev-1.16.0",
   "state": {
     "query": "crackers",
     "note": "A user typed the query into a product search box. Each candidate is a record the search returned.",
@@ -147,7 +165,7 @@ products the search finds for its words. For `parmesean`, the request is:
 
 ```json
 {
-  "model": "jev-latest",
+  "model": "jev-1.16.0",
   "state": {
     "query": "parmesean",
     "note": "A user typed `query` into the search box of a grocery and packaged food product search.",
@@ -267,9 +285,9 @@ inputTokens }`, so the page can show whether Jev ran and how long it took.
   `djraft` to "kraft" for draft), where a dictionary corrector picks the closest known word.
 - The no-match line needs question 1, so a page with a single wrong result shows no line.
 - The keep-or-sink threshold was not tuned, and the suggestion rule was chosen on the development
-  sets only. `jev-latest` is an alias that moves
-  when TypeSafe ships a new release, so pin the versioned model your thresholds were checked
-  against with `JEV_MODEL`, as [TypeSafe's models page](https://docs.typesafe.ai/models)
+  sets only. The default model is pinned to `jev-1.16.0`. The alias `jev-latest` moves
+  when TypeSafe ships a new release, so if you set `JEV_MODEL`, name the version your thresholds
+  were checked against, as [TypeSafe's models page](https://docs.typesafe.ai/models)
   recommends.
 
 ## Measure it yourself
